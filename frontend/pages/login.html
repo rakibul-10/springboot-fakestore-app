@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FakeStore</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body style="background-color: #f9fafb;">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>🛍️ FakeStore</h1>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="grid-template-columns: 1fr; max-width: 400px; margin: 4rem auto; min-height: auto;">
+        <div class="main-content">
+            <h2 style="text-align: center; margin-bottom: 1.5rem;">Login to FakeStore</h2>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                    <small style="color: #6b7280; display: block; margin-top: 0.25rem;">Demo: admin or user</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                    <small style="color: #6b7280; display: block; margin-top: 0.25rem;">Demo: admin123 or user123</small>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 1rem; margin-top: 1.5rem;">Login</button>
+            </form>
+
+            <div style="margin-top: 2rem; text-align: center; padding-top: 2rem; border-top: 1px solid #e5e7eb;">
+                <p>Demo Credentials:</p>
+                <p><strong>Admin:</strong> admin / admin123</p>
+                <p><strong>User:</strong> user / user123</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 FakeStore API - Online Storefront. All rights reserved.</p>
+    </footer>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/api-client.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('login-form').addEventListener('submit', handleLogin);
+        });
+
+        async function handleLogin(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const response = await ApiClient.login(username, password);
+                const authData = response.data;
+
+                // Store token and user info
+                localStorage.setItem('token', authData.token);
+                localStorage.setItem('username', authData.username);
+                localStorage.setItem('role', authData.role);
+
+                // Redirect to home
+                window.location.href = '../index.html';
+            } catch (error) {
+                console.error('Login error:', error);
+                alert('Invalid username or password');
+            }
+        }
+    </script>
+</body>
+</html>
